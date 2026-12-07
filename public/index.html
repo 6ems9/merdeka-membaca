@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8fc">
+  <meta name="description" content="Temukan ebook gratis dari seluruh dunia. Pilih bacaan menurut usia, jenjang, kategori, dan bahasa.">
+  <title>Merdeka Membaca — Perpustakaan Ebook Gratis</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog" data-t="skip">Langsung ke katalog</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a href="./" class="brand" aria-label="Merdeka Membaca">
+        <span class="brand-icon" data-icon="book"></span><span>Merdeka<span class="brand-accent">Membaca</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Menu">
+        <a class="active" href="#catalog" data-t="catalog">Jelajahi</a>
+        <a href="#sources" data-t="sources">Sumber ebook</a>
+      </nav>
+      <div class="header-tools">
+        <button class="saved-header button" id="saved-header" type="button"><span data-icon="bookmark"></span><span class="saved-label" data-t="saved">Tersimpan</span><span id="saved-count" class="saved-count" hidden></span></button>
+        <label class="language"><span data-icon="globe"></span><select id="interface-lang" aria-label="Bahasa situs"><option value="id">ID</option><option value="en">EN</option></select><span data-icon="chevron"></span></label>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="./assets/library.webp" alt="" width="900" height="600" fetchpriority="high">
+      <div class="hero-content">
+        <p class="hero-label"><span data-icon="sparkles"></span><span data-t="heroLabel">PERPUSTAKAAN DIGITAL TERBUKA</span></p>
+        <h1 id="hero-title"><span data-t="heroTitle">Baca bebas.</span><br><em data-t="heroAccent">Belajar tanpa batas.</em></h1>
+        <p class="hero-description" data-t="heroDescription">Temukan ebook gratis dari seluruh dunia. Dari cerita pertama hingga ilmu untuk sepanjang hayat.</p>
+        <form class="search" id="search-form" role="search">
+          <span data-icon="search"></span><input type="search" id="query" aria-label="Cari ebook" placeholder="Cari judul, penulis, atau topik…">
+          <button class="button search-button" type="submit" data-t="search">Cari Ebook</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="benefits">
+      <div><span class="benefit-icon lilac" data-icon="gift"></span><span><strong data-t="free">100% gratis</strong><small data-t="freeHint">Baca tanpa berlangganan</small></span></div>
+      <div><span class="benefit-icon mint" data-icon="globe"></span><span><strong data-t="world">Koleksi global</strong><small data-t="worldHint">Bacaan dari berbagai bahasa</small></span></div>
+      <div><span class="benefit-icon peach" data-icon="graduation"></span><span><strong data-t="ages">Untuk semua usia</strong><small data-t="agesHint">Dari anak hingga dewasa</small></span></div>
+    </div>
+
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="section-title">
+        <div><h2 id="catalog-title" data-t="catalogTitle">Jelajahi Koleksi</h2><p data-t="catalogHint">Temukan bacaan yang cocok dengan minat dan kebutuhanmu.</p></div>
+        <div class="catalog-actions"><button class="button online-button" type="button" id="online-open"><span data-icon="globe"></span><span data-t="online">Cari di Gutenberg</span><span data-icon="arrow-up-right"></span></button><a class="button online-button mobile-sources" href="#sources"><span data-t="sources">Sumber ebook</span><span data-icon="arrow"></span></a></div>
+      </div>
+      <nav class="categories" id="categories" aria-label="Kategori"></nav>
+      <div class="catalog-layout">
+        <aside class="filters" id="filter-panel" aria-label="Filter">
+          <div class="filter-heading"><h3><span data-icon="filter"></span><span data-t="filters">Filter</span></h3><button type="button" class="text-button" id="reset" data-t="reset">Atur ulang</button></div>
+          <div id="filters"></div>
+        </aside>
+        <div class="results">
+          <div class="results-bar" id="results-heading" tabindex="-1">
+            <div class="result-controls"><button id="toggle-filters" class="button mobile-filter" type="button" aria-expanded="false" aria-controls="filter-panel"><span data-icon="filter"></span><span data-t="filters">Filter</span></button><p id="result-count" role="status"></p></div>
+            <label class="sort"><span data-t="sort">Urutkan</span><select id="sort" aria-label="Urutkan"></select><span data-icon="chevron"></span></label>
+          </div>
+          <div class="active-tags" id="active-tags" hidden></div>
+          <div class="book-grid" id="books"></div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title" data-t="sourceTitle">Perpustakaan digital dunia</h2>
+      <p data-t="sourceHint">Jelajahi lebih banyak ebook lewat katalog resmi dan penerbit terbuka.</p>
+      <div id="source-grid" class="source-grid"></div>
+      <p class="license-note" data-t="licenseNote">Cakupan katalog bertambah sesuai sumber yang tersedia. Periksa keterangan hak cipta dan ketentuan akses di situs sumber sebelum mengunduh atau membagikan buku.</p>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><a href="./" class="brand"><span class="brand-icon" data-icon="book"></span><span>Merdeka<span class="brand-accent">Membaca</span></span></a><p data-t="footer">Akses bacaan gratis untuk belajar sepanjang hayat.</p><a href="#catalog" data-t="backCatalog">Kembali ke koleksi</a></div></footer>
+
+  <dialog id="details" aria-labelledby="detail-title"><div class="dialog-inner"><button class="dialog-close button" type="button" aria-label="Tutup" data-icon="close"></button><div id="detail-body"></div></div></dialog>
+  <dialog id="online-dialog" aria-labelledby="online-title"><div class="dialog-inner"><button class="dialog-close button" type="button" aria-label="Tutup" data-icon="close"></button><h2 id="online-title" data-t="online">Cari di Gutenberg</h2><p data-t="onlineHint">Telusuri judul domain publik dalam katalog Project Gutenberg melalui Gutendex.</p>
+    <form class="online-form" id="online-form"><input id="online-query" type="search" aria-label="Cari di Gutenberg"><select id="online-language" aria-label="Bahasa ebook"></select><button class="button primary" type="submit" data-t="searchShort">Cari</button></form>
+    <p id="online-status" role="status"></p><div id="online-results"></div><div class="online-footer"><a id="official-search" target="_blank" rel="noopener noreferrer"><span data-t="official">Buka katalog resmi</span><span data-icon="arrow-up-right"></span></a><button class="button primary" id="online-more" type="button" hidden data-t="more">Lihat lainnya</button></div>
+  </div></dialog>
+</body>
+</html>
